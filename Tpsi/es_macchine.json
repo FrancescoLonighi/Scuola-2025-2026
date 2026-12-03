@@ -1,0 +1,85 @@
+[
+    {
+        "marca":"porshee",
+        "modello":"911",
+        "anno":"2020",
+        "provincia":"Milano",
+        "uniproprietario":"Si",
+        "kilometraggio":"15000"
+    },
+    {
+        "marca":"ferrari",
+        "modello":"f8",
+        "anno":"2021",
+        "provincia":"Roma",
+        "uniproprietario":"No",
+        "kilometraggio":"5000"
+
+    },
+    {
+        "marca":"lamborghini",
+        "modello":"huracan",
+        "anno":"2019",
+        "provincia":"Napoli",
+        "uniproprietario":"Si",
+        "kilometraggio":"20000"
+    },
+    {
+        "marca":"audi",
+        "modello":"r8",
+        "anno":"2022",
+        "provincia":"Torino",
+        "uniproprietario":"No",
+        "kilometraggio":"1000"
+    },
+    {
+        "marca":"bmw",
+        "modello":"m4",
+        "anno":"2020",
+        "provincia":"Firenze",
+        "uniproprietario":"Si",
+        "kilometraggio":"12000"
+    },
+    {
+        "marca":"mercedes",
+        "modello":"amg gt",
+        "anno":"2021",
+        "provincia":"Bologna",
+        "uniproprietario":"No",
+        "kilometraggio":"8000"
+    },
+    {
+        "marca":"jaguar",
+        "modello":"f-type",
+        "anno":"2019",
+        "provincia":"Genova",
+        "uniproprietario":"Si",
+        "kilometraggio":"25000"
+    },
+    {
+        "marca":"maserati",
+        "modello":"gran turismo",
+        "anno":"2020",
+        "provincia":"Venezia",
+        "uniproprietario":"No",
+        "kilometraggio":"15000"
+    },
+    {
+        "marca":"aston martin",
+        "modello":"vantage",
+        "anno":"2021",
+        "provincia":"Verona",
+        "uniproprietario":"Si",
+        "kilometraggio":"7000"
+    },
+    {
+        "marca":"porsche",
+        "modello":"cayman",
+        "anno":"2019",
+        "provincia":"Bari",
+        "uniproprietario":"No",
+        "kilometraggio":"30000"
+    }
+    
+
+]

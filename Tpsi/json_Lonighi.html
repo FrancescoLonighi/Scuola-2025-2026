@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+
+    <head>
+        <title>Canile di Mantova</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://jsdelivr.net" rel="stylesheet">
+    </head>
+ <head>
+        <title>Canile</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </head>
+
+    <body>
+        <div class="container mt-3">
+            <div class="navbar navbar-expand-lg bg-dark mb-4">
+                <div class="container-fluid">
+                    <h1 class="navbar-brand text-white"> Cani presenti </h1>
+                </div>
+            </div>
+            <div class="bg-light p-3 mb-4">
+                <h2>Ricerca</h2>
+                <div class="row g-3">
+                    <div class="col-4">
+                        <label class="form-label">Id</label>
+                        <input type="text" class="form-control" placeholder="es. 1">
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label">Nome</label>
+                        <input type="text" class="form-control" placeholder="es. Leo">
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label">Razza</label>
+                        <input type="text" class="form-control" placeholder="es. Pastore tedesco">
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label">Provenienza</label>
+                        <input type="text" class="form-control" placeholder="es. Italia">
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label">Peso</label>
+                        <input type="text" class="form-control" placeholder="es. 30">
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label">Anni</label>
+                        <input type="text" class="form-control" placeholder="es. 5">
+                    </div>
+                </div>
+                <button class="btn btn-primary mt-3">
+                    Cerca
+                </button>
+            </div>
+            <div class="alert alert-secondary text-center">
+                <h3>Catalogo cuccioli </h3>
+                <h4>Premi un pulsante per visualizzare i cuccioli</h4>
+            </div>
+        </div>
+    </body>
+
+    <script>
+
+        document.querySelector("#btnCaricaTutti").addEventListener('click', async function (){
+        });
+            document.querySelector("#btnCaricaTutti").addEventListener('click', async function (){
+                    const promise = await fetch("ciccioli.json");
+                    const jsonArr = await promise.json();
+                    let vb = document.querySelector("#viewBox");
+
+                    let resultTable = '<table class="table table-striped table-hover">';
+                    resultTable += '<thead><tr>';
+                    resultTable += '<th scope="col">Id</th>';
+                    resultTable += '<th scope="col">Nome</th>';
+                    resultTable += '<th scope="col">Razza</th>';
+                    resultTable += '<th scope="col">Provenienza</th>';
+                    resultTable += '<th scope="col">Peso</th>';
+                    resultTable += '<th scope="col">Anni</th>';
+                    resultTable += '</tr></thead>';
+                    resultTable += '<tbody>';
+
+                        for(let i=0; i<jsonArr.length; i++){
+                            resultTable += '<tr>';
+                            resultTable += '<th scope="row">'+(i+1)+'</th>';
+                            resultTable += '<td>'+jsonArr[i].Id+'</td>';
+                            resultTable += '<td>'+jsonArr[i].Nome+'</td>';
+                            resultTable += '<td>'+jsonArr[i].Razza+'</td>';
+                            resultTable += '<td>'+jsonArr[i].Provenienza+'</td>';
+                            resultTable += '<td>'+jsonArr[i].Peso+'</td>';
+                            resultTable += '<td>'+jsonArr[i].Anni+'</td>';
+                            resultTable += '</tr>';
+                        }
+                    resultTable += '</tbody>';
+                    resultTable += '</table>';
+
+                    vb.innerHTML = resultTable;
+                }
+            );
+
+            document.querySelector("#btnCercaRazza").addEventListener('click', async function (){
+                const promise = await fetch("cuccioli.json");
+                const jsonArr = await promise.json();
+                let RazzaSrc = document.querySelector("#inputRazza").value;
+                let cnt;
+
+                     let resultTable = '<table class="table table-striped table-hover">';
+                    for(let i=0; i<jsonArr.length; i++){
+                        if(jsonArr[i].Razza == RazzaSrc){
+                            resultTable += '<tr>';
+                            resultTable += '<th scope="row">'+(i+1)+'</th>';
+                            resultTable += '<td>'+jsonArr[i].Id+'</td>';
+                            resultTable += '<td>'+jsonArr[i].Nome+'</td>';
+                            resultTable += '<td>'+jsonArr[i].Razza+'</td>';
+                            resultTable += '<td>'+jsonArr[i].Provenienza+'</td>';
+                            resultTable += '<td>'+jsonArr[i].Peso+'</td>';
+                            resultTable += '<td>'+jsonArr[i].Anni+'</td>';
+                            resultTable += '</tr>';
+                            cnt++;
+                        }
+                    }
+                resultTable += '</tbody>';
+                resultTable += '<caption>Auto a sistema: '+cnt+'</caption>';
+                resultTable += '</table>';
+
+                vb.innerHTML = resultTable;
+            });
+            async function caricaTutti(){
+            const promise = await fetch(cuccioli.json);
+            const vettCani = await promise.json();
+            }
+
+        document.querySelector("#btnCaricaTutti").addEventListener('click', caricaTutti);
+        document.querySelector("#btnCercaRazza").addEventListener('click', cercaRazza);
+
+        </script>
+</html>

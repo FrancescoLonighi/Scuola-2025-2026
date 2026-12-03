@@ -1,0 +1,52 @@
+[
+    {
+        "titolo":"SuperMario odyssey",
+        "casaProduttrice":"Nintendo",
+        "console":"Nintendo Switch",
+        "annoUscita":"2017",
+        "verione":"Fisica",
+        "prezzo":"50"
+    },
+    {
+        "titolo":"GTA V",
+        "casaProduttrice":"Rockstar",
+        "console":"PlayStation 4",
+        "annoUscita":"2013",
+        "verione":"Fisica",
+        "prezzo":"60"
+
+    },
+    {
+        "titolo":"God of war ragnarök",
+        "casaProduttrice":"Santa monica studio",
+        "console":"PlayStation 5",
+        "annoUscita":"2022",
+        "verione":"Digitale",
+        "prezzo":"70"
+    },
+    {
+        "titolo":"Assassin's creed valhalla",
+        "casaProduttrice":"Ubisoft",
+        "console":"PlayStation 4",
+        "annoUscita":"2020",
+        "verione":"Digitale",
+        "prezzo":"40"
+    },
+    {
+        "titolo":"The Legend of Zelda: Tears of the Kingdom ",
+        "casaProduttrice":"Nintendo",
+        "console":"Nintendo Switch",
+        "annoUscita":"2023",
+        "verione":"Fisica",
+        "prezzo":"75"
+    },
+    {
+        "titolo":"Far Cry 5",
+        "casaProduttrice":"Ubisoft",
+        "console":"PlayStation 4",
+        "annoUscita":"2018",
+        "verione":"Digitale",
+        "prezzo":"50"
+    }
+]
+   

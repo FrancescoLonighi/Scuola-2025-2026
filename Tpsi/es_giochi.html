@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <title>Gestione Video Giochi</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://jsdelivr.net" rel="stylesheet">
+    </head>
+ <head>
+        <title>Rivendita Auto Usate</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </head>
+    <body>
+        <div class="container mt-3">
+            <div class="alert alert-success text-center"><h1>Video Giochi</h1></div>
+            <div class="container mb-3">
+                <div class="row">
+                    <div class="col-4">
+                        <!-- colonna 1: bottoni generali -->
+                        <div class="alert alert-primary text-center"><h2>Ricerche<br />Generiche</h2></div>
+                        <button class="btn btn-primary" id="btnCaricaArchivio">Carica archivio Auto</button>
+                        <button class="btn btn-primary" id="btnCaricaUniproprietario">Carica Auto Uniproprietario</button>
+                    </div>
+                    
+                    <div class="col-4">
+                        <!-- colonna 2: ricerca per marca e provincia -->
+                        <div class="alert alert-success text-center"><h2>Ricerche Marca o Provincia</h2></div>
+                        <div class="form-group mb-3">
+                            <label for="inputMarca" class="form-label">Marca</label>
+                            <input class="form-control mb-3" id="inputMarca" type="text" placeholder="es. Fiat">
+                            <button class="btn btn-success" id="btnCercaMarca">Trova Modelli</button>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputProvincia" class="form-label">Provincia</label>
+                            <input class="form-control mb-3" id="inputProvincia" type="text" placeholder="es. MN">
+                            <button class="btn btn-success" id="btnCercaProvincia">Trova auto in Provincia</button>
+                        </div>
+                    </div>
+                    
+                    <div class="col-4">
+                        <!-- colonna 3: ricerca per anno immatricolazione -->
+                        <div class="alert alert-warning text-center"><h2>Ricerca per Anni Immatricolazione</h2></div>
+                        <div class="form-group">
+                            <label for="inputAnnoMinimo" class="form-label">Anno iniziale</label>
+                            <input class="form-control" id="inputAnnoMinimo" type="text" placeholder="es. 2000">
+                            <label for="inputAnnoMassimo" class="form-label">Anno finale</label>
+                            <input class="form-control" id="inputAnnoMassimo" type="text" placeholder="es. 2025">
+                            <button class="btn btn-warning mt-3" id="btnCercaAnno">Auto Intervallo di Tempo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ViewBox per visualizzare i risultati delle funzioni JS -->
+            <div class="container" id="viewBox"><h3>Usa la UI per sfogliare il catalogo.</h3></div>
+        </div>        
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script>
+        
+        const fileJson = "es_giochi.json";
+
+        async function renderizzaTabella(vettGiochi) {
+            let vb = document.querySelector("#viewBox");
+            
+            if (vettGiochi.length === 0) {
+                vb.innerHTML = "Nessun video gioco trovato.";
+                return;
+            }
+
+            let strTable = "<h5>Numero di video giochi trovati: " + vettGiochi.length + "</h5><br />";
+            strTable += "<table class=\"table table-striped table-hover\">";
+            strTable += "<thead class=\"table-dark\"><tr><th>Titolo</th><th>CasaProduttrice</th><th>Console</th><th>AnnoUscita</th><th>Versione</th><th>Prezzo</th></tr></thead>";
+            strTable += "<tbody>";
+            
+            for(let i = 0; i < vettGiochi.length; i++){
+                strTable += "<tr>";
+                strTable += "<td>" + vettGiochi[i].Titolo + "</td>";
+                strTable += "<td>" + vettGiochi[i].CasaProduttrice + "</td>";
+                strTable += "<td>" + vettGiochi[i].Console + "</td>";
+                strTable += "<td>" + vettGiochi[i].AnnoUscita + " km</td>";
+                strTable += "<td>" + vettGiochi[i].Versione + "</td>";
+                strTable += "<td>" + vettGiochi[i].Prezzo + "</td>";
+                strTable += "</tr>";
+            }
+            
+            strTable += "</tbody>";
+            strTable += "</table>";
+            vb.innerHTML = strTable;
+        }-
+
+        async function leggiGiochi(){
+            const promise = await fetch(fileJson);
+            const vettGiochi = await promise.json();
+            renderizzaTabella(vettGiochi);
+        }
+
+        async function Titolo(){
+            const promise = await fetch(fileJson);
+            const vettGiochi = await promise.json();
+            const filtrate = vettGiochi.filter(auto => auto.Titolo === "Si");
+            let titolo = document.getElementById("ricercaTitolo").value.toUpperCase().trim();
+            renderizzaTabella(filtrate);
+        }
+
+        async function visualizzaProvincia(){
+            const valoreInput = document.getElementById('inputProvincia').value.trim().toUpperCase();
+            if(valoreInput === "") {
+                alert("Inserisci una provincia valida.");
+                return;
+            }
+            const promise = await fetch("fileJson");
+            const vettAuto = await promise.json();
+            const filtrate = vettAuto.filter(auto => auto.provincia.toUpperCase() === valoreInput);
+            renderizzaTabella(filtrate);
+        }
+
+        async function visualizzaMarca(){
+            const valoreInput = document.getElementById('inputMarca').value.trim().toLowerCase();
+            if(valoreInput === "") {
+                alert("Inserisci una marca su cui effettuare la ricerca.");
+                return;
+            }
+            const promise = await fetch(fileJson);
+            const vettAuto = await promise.json();
+            const filtrate = vettAuto.filter(auto => auto.marca.toLowerCase().includes(valoreInput));
+            renderizzaTabella(filtrate);
+        }
+
+        async function visualizzaRangeAnni(){
+            const annoX = parseInt(document.getElementById('annoX').value);
+            const annoY = parseInt(document.getElementById('annoY').value);
+
+            if (isNaN(annoX) || isNaN(annoY)) {
+                alert("Inserisci sia l'anno di inizio che l'anno di fine.");
+                return;
+            }
+            const promise = await fetch(fileJson);
+            const vettAuto = await promise.json();
+            const filtrate = vettAuto.filter(auto => auto.anno >= annoX && auto.anno <= annoY);
+            renderizzaTabella(filtrate);
+        }
+
+        document.querySelector("#leggiGiochi").addEventListener('click', leggiGiochi);
+        document.querySelector("#btnCaricaUniprop").addEventListener('click', uniproprietario);
+        document.querySelector("#btnProvincia").addEventListener('click', visualizzaProvincia);
+        document.querySelector("#btnMarca").addEventListener('click', visualizzaMarca);
+        document.querySelector("#btnAnni").addEventListener('click', visualizzaRangeAnni);
+    </script>
+</html>
